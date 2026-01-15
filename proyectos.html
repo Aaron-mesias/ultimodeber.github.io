@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos - Guía de Scratch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); 
+            color: #333; 
+            min-height: 100vh; 
+        }
+        
+        header { 
+            background: rgba(255,255,255,0.95); 
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .menu-btn { 
+            display: none; 
+            background: none; 
+            border: none; 
+            font-size: 2rem; 
+            cursor: pointer;
+            color: #a18cd1;
+        }
+        
+        nav { display: flex; gap: 2rem; }
+        
+        nav a { 
+            color: #333; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 3px;
+            background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after { width: 100%; }
+        nav a:hover { color: #a18cd1; }
+        
+        main { 
+            padding: 4rem 5%; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        h1 { 
+            font-size: 3.5rem; 
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+        
+        .project-content {
+            padding: 2rem;
+        }
+        
+        .project-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card h2 {
+            color: #a18cd1;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .project-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .project-features li::before {
+            content: '✨';
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(161,140,209,0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(161,140,209,0.5);
+        }
+        
+        .video-section {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .video-section h2 {
+            color: #a18cd1;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            background: #000;
+            margin-bottom: 2rem;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+        
+        .educaplay-section {
+            background: linear-gradient(135deg, #fff, #faf0ff);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .educaplay-section h2 {
+            color: #a18cd1;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .game-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .game-container h3 {
+            color: #a18cd1;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .game-container iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .inspiration-section {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .inspiration-section h2 {
+            color: #a18cd1;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .idea-card {
+            background: linear-gradient(135deg, #fff, #faf0ff);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .idea-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(161,140,209,0.3);
+        }
+        
+        .idea-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .idea-card h3 {
+            color: #a18cd1;
+            margin-bottom: 1rem;
+        }
+        
+        .idea-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .tips-banner {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            color: white;
+            padding: 3rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(161,140,209,0.3);
+        }
+        
+        .tips-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .tip-item {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .tip-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        
+        .tip-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @media (max-width: 768px) { 
+            .menu-btn { display: block; } 
+            nav { 
+                display: none; 
+                flex-direction: column; 
+                position: absolute; 
+                top: 70px; 
+                left: 0; 
+                width: 100%; 
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            } 
+            nav.active { display: flex; }
+            h1 { font-size: 2.5rem; }
+            .projects-grid, .games-grid, .ideas-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .game-container iframe { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-cat"></i>
+            Guía Scratch
+        </div>
+        <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('active')">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+            <a href="bienvenida.html"><i class="fas fa-hand-sparkles"></i> Bienvenida</a>
+            <a href="instalacion.html"><i class="fas fa-download"></i> Instalación</a>
+            <a href="tutorial-basico.html"><i class="fas fa-book"></i> Tutorial</a>
+            <a href="proyectos.html"><i class="fas fa-rocket"></i> Proyectos</a>
+            <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusión</a>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="page-header">
+            <h1><i class="fas fa-rocket"></i> Proyectos y Ejemplos</h1>
+            <p class="subtitle">Explora proyectos increíbles y encuentra inspiración para crear tus propias aventuras en Scratch. ¡Tu creatividad es el límite!</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://petljamediastorage.blob.core.windows.net/root/Media/Default/Kursevi/international/BlockBasedProgScratchPracticeEng/fig1_1.png" alt="Juego de Plataformas" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">🎮 Juego</span>
+                    <h2>Juego de Plataformas</h2>
+                    <p>Crea un juego donde tu personaje salta de plataforma en plataforma, esquiva enemigos y recoge monedas.</p>
+                    <ul class="project-features">
+                        <li>Movimiento con teclas de dirección</li>
+                        <li>Sistema de puntuación</li>
+                        <li>Múltiples niveles de dificultad</li>
+                        <li>Efectos de sonido emocionantes</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Genial! Abre Scratch y comienza con un sprite que pueda saltar.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800" alt="Historia Interactiva" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">📖 Narrativa</span>
+                    <h2>Historia Interactiva</h2>
+                    <p>Diseña una aventura donde los usuarios toman decisiones que cambian el curso de la historia.</p>
+                    <ul class="project-features">
+                        <li>Múltiples finales posibles</li>
+                        <li>Diálogos entre personajes</li>
+                        <li>Escenarios animados</li>
+                        <li>Música de fondo envolvente</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Perfecto! Piensa en tu historia y crea diferentes escenarios.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=800" alt="Simulador de Piano" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">🎹 Música</span>
+                    <h2>Simulador Musical</h2>
+                    <p>Construye un instrumento virtual donde cada tecla produce un sonido diferente.</p>
+                    <ul class="project-features">
+                        <li>Diferentes instrumentos</li>
+                        <li>Grabación de melodías</li>
+                        <li>Efectos visuales sincronizados</li>
+                        <li>Banco de sonidos variado</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Increíble! Usa los bloques de sonido para crear notas musicales.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&q=80&w=800" alt="Quiz Interactivo" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">🧠 Educativo</span>
+                    <h2>Quiz de Conocimientos</h2>
+                    <p>Crea un juego de preguntas y respuestas sobre tu tema favorito con sistema de puntos.</p>
+                    <ul class="project-features">
+                        <li>Preguntas de opción múltiple</li>
+                        <li>Temporizador de tiempo</li>
+                        <li>Tabla de clasificación</li>
+                        <li>Efectos para respuestas correctas e incorrectas</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Excelente! Usa variables para llevar el puntaje.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1553481187-be93c21490a9?auto=format&fit=crop&q=80&w=800" alt="Animación de Baile" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">💃 Animación</span>
+                    <h2>Espectáculo de Baile</h2>
+                    <p>Programa personajes que bailan al ritmo de la música con coreografías sincronizadas.</p>
+                    <ul class="project-features">
+                        <li>Movimientos sincronizados</li>
+                        <li>Cambios de disfraces animados</li>
+                        <li>Luces y efectos especiales</li>
+                        <li>Música con ritmo</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Fantástico! Usa el bloque de repetir para crear bucles de baile.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" alt="Calculadora" class="project-image">
+                <div class="project-content">
+                    <span class="project-badge">🔢 Utilidad</span>
+                    <h2>Calculadora Interactiva</h2>
+                    <p>Desarrolla una calculadora completa con operaciones básicas y avanzadas.</p>
+                    <ul class="project-features">
+                        <li>Suma, resta, multiplicación y división</li>
+                        <li>Historial de operaciones</li>
+                        <li>Interfaz amigable</li>
+                        <li>Validación de errores</li>
+                    </ul>
+                    <button class="btn" onclick="alert('¡Genial! Usa variables y operadores matemáticos.')">
+                        <i class="fas fa-play"></i> Empezar Proyecto
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2><i class="fas fa-video"></i> Tutorial de Proyecto Completo</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">
+                Aprende paso a paso cómo crear un proyecto completo desde cero
+            </p>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/6KLoqxzyEi4" 
+                        title="Proyecto Scratch Completo" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="educaplay-section">
+            <h2><i class="fas fa-gamepad"></i> Juegos Educativos Interactivos</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">
+                Pon a prueba tus conocimientos con estos divertidos juegos educativos
+            </p>
+            
+            <div class="games-grid">
+                <div class="game-container">
+                    <h3><i class="fas fa-brain"></i> Quiz de Conceptos Scratch</h3>
+                    <iframe src="https://www.educaplay.com/game/12835300-scratch_conceptos.html"></iframe>
+                </div>
+
+                <div class="game-container">
+                    <h3><i class="fas fa-puzzle-piece"></i> Test de Conocimientos</h3>
+                    <iframe src="https://www.educaplay.com/game/679612-test_de_scratch.html"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="inspiration-section">
+            <h2><i class="fas fa-lightbulb"></i> Ideas para Tu Próximo Proyecto</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">
+                ¿No sabes qué crear? Aquí tienes algunas ideas inspiradoras
+            </p>
+            
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <span class="idea-icon">🐍</span>
+                    <h3>Juego de la Serpiente</h3>
+                    <p>Recrea el clásico juego Snake donde la serpiente crece al comer manzanas</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">🎨</span>
+                    <h3>Aplicación de Dibujo</h3>
+                    <p>Crea una app donde puedas dibujar con diferentes colores y pinceles</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">🏀</span>
+                    <h3>Juego de Deportes</h3>
+                    <p>Diseña un juego de básquet, fútbol o tu deporte favorito</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">🌍</span>
+                    <h3>Explorador Espacial</h3>
+                    <p>Viaja por el espacio, esquiva asteroides y descubre planetas</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">🧩</span>
+                    <h3>Rompecabezas</h3>
+                    <p>Crea un juego de rompecabezas con diferentes niveles de dificultad</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">📚</span>
+                    <h3>Biblioteca Digital</h3>
+                    <p>Organiza tus libros favoritos con reseñas y recomendaciones</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">🎭</span>
+                    <h3>Teatro de Títeres</h3>
+                    <p>Crea una obra de teatro con personajes animados y diálogos</p>
+                </div>
+
+                <div class="idea-card">
+                    <span class="idea-icon">⏰</span>
+                    <h3>Reloj y Cronómetro</h3>
+                    <p>Programa un reloj funcional con alarmas y cronómetro</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-banner">
+            <h2><i class="fas fa-star"></i> Consejos para Proyectos Exitosos</h2>
+            
+            <div class="tips-list">
+                <div class="tip-item">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Planifica Primero</h3>
+                    <p>Dibuja un boceto de tu proyecto antes de empezar a programar</p>
+                </div>
+
+                <div class="tip-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Comparte y Colabora</h3>
+                    <p>Muestra tus proyectos a amigos y pide retroalimentación</p>
+                </div>
+
+                <div class="tip-item">
+                    <i class="fas fa-search"></i>
+                    <h3>Explora Otros Proyectos</h3>
+                    <p>Aprende mirando el código de proyectos que te gusten</p>
+                </div>
+
+                <div class="tip-item">
+                    <i class="fas fa-redo"></i>
+                    <h3>No Temas Reintentar</h3>
+                    <p>Los errores son parte del aprendizaje, ¡sigue intentando!</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 4rem 0;">
+            <a href="conclusion.html" class="btn" style="font-size: 1.3rem; padding: 1.5rem 3rem;">
+                Finalizar: Ver Conclusión <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Animación de entrada para las tarjetas
+        const cards = document.querySelectorAll('.project-card, .idea-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Efecto hover en las tarjetas de ideas
+        document.querySelectorAll('.idea-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const message = `¡Gran elección! "${this.querySelector('h3').textContent}" sería un proyecto increíble. ¿Quieres comenzar ahora?`;
+                if (confirm(message)) {
+                    window.open('https://scratch.mit.edu/projects/editor/', '_blank');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

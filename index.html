@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Mágica de Scratch - Proyecto de Grado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: #fff; 
+            min-height: 100vh; 
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        .background-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80') no-repeat center/cover;
+            opacity: 0.12;
+            z-index: 0;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+        
+        .container { 
+            text-align: center; 
+            background: rgba(255,255,255,0.13); 
+            backdrop-filter: blur(14px); 
+            border-radius: 28px; 
+            padding: 3.5rem 3rem; 
+            max-width: 900px; 
+            width: 100%; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4); 
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeUp 1.3s ease-out;
+            position: relative;
+        }
+        
+        .floating-icons {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .icon-1 { top: -20px; left: -20px; }
+        .icon-2 { top: -20px; right: -20px; animation-delay: 1s; }
+        .icon-3 { bottom: -20px; left: -20px; animation-delay: 2s; }
+        .icon-4 { bottom: -20px; right: -20px; animation-delay: 3s; }
+        
+        .title-wrapper { margin-bottom: 2rem; }
+        
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 800; 
+            background: linear-gradient(90deg, #ffffff, #d4f1ff, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 0.6rem;
+        }
+        
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 0.8rem;
+        }
+        
+        .slogan {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+            color: #e0f7ff;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .icon-decor {
+            font-size: 2.8rem;
+            margin: 0 0.8rem;
+            animation: float 4s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.45);
+            margin: 2.5rem 0;
+            background: #000;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .video-wrapper:hover {
+            transform: scale(1.025);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        form { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1.4rem; 
+            margin-top: 2rem;
+        }
+        
+        input { 
+            padding: 1.3rem; 
+            font-size: 1.35rem; 
+            border: none; 
+            border-radius: 60px; 
+            text-align: center; 
+            background: rgba(255,255,255,0.28); 
+            color: white; 
+            transition: all 0.3s ease;
+        }
+        
+        input::placeholder { 
+            color: rgba(255,255,255,0.75); 
+        }
+        
+        input:focus { 
+            outline: none; 
+            background: rgba(255,255,255,0.45); 
+            transform: scale(1.03); 
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        button { 
+            padding: 1.3rem 3rem; 
+            font-size: 1.35rem; 
+            font-weight: 700; 
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            color: white; 
+            border: none; 
+            border-radius: 60px; 
+            cursor: pointer; 
+            transition: all 0.4s ease; 
+            box-shadow: 0 10px 30px rgba(255,107,107,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        button:hover { 
+            transform: translateY(-6px); 
+            box-shadow: 0 18px 45px rgba(255,107,107,0.7); 
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .mouse {
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .wheel {
+            width: 4px;
+            height: 10px;
+            background: white;
+            border-radius: 2px;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll 2s infinite;
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(70px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        @keyframes scroll {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+        
+        @media (max-width: 680px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 2.8rem 2rem; }
+            .icon-decor { font-size: 2.2rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stat-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="background-overlay"></div>
+
+    <div class="hero-section">
+        <div class="container">
+            <i class="fas fa-rocket floating-icons icon-1"></i>
+            <i class="fas fa-star floating-icons icon-2"></i>
+            <i class="fas fa-magic floating-icons icon-3"></i>
+            <i class="fas fa-lightbulb floating-icons icon-4"></i>
+            
+            <div class="title-wrapper">
+                <h1>
+                    <i class="fas fa-cat icon-decor"></i>
+                    Guía Mágica de Scratch
+                    <i class="fas fa-code icon-decor"></i>
+                </h1>
+                <div class="subtitle">Proyecto de Grado - Aprende a Programar Jugando</div>
+                <div class="slogan">"¡Transforma ideas en realidad con bloques de colores!"</div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">50M+</span>
+                    <span class="stat-label">Usuarios en el mundo</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100M+</span>
+                    <span class="stat-label">Proyectos creados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Países usan Scratch</span>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎮</span>
+                    <h3>Crea Juegos</h3>
+                    <p>Diseña juegos interactivos</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Animaciones</h3>
+                    <p>Da vida a tus historias</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎵</span>
+                    <h3>Música</h3>
+                    <p>Compón melodías únicas</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>Colabora</h3>
+                    <p>Comparte con el mundo</p>
+                </div>
+            </div>
+
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID_AQUI?rel=0&modestbranding=1&showinfo=0" 
+                        title="Explicación completa del Proyecto de Grado - Guía de Scratch"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen></iframe>
+            </div>
+
+            <p class="subtitle" style="margin-top: 2rem;">¡Ingresa tu nombre para comenzar esta aventura educativa!</p>
+
+            <form id="nombreForm">
+                <input type="text" id="nombre" placeholder="Tu nombre aquí..." required autofocus>
+                <button type="submit">
+                    <span style="position: relative; z-index: 1;">¡Iniciar la Magia! ✨</span>
+                </button>
+            </form>
+            
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Animación de entrada de las tarjetas
+        const cards = document.querySelectorAll('.feature-card');
+        cards.forEach((card, index) => {
+            card.style.animation = `fadeUp 0.8s ease-out ${index * 0.1}s backwards`;
+        });
+
+        // Formulario
+        document.getElementById('nombreForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            if (nombre) {
+                const button = this.querySelector('button');
+                button.innerHTML = '<span style="position: relative; z-index: 1;">¡Preparando tu aventura! 🚀</span>';
+                button.style.background = 'linear-gradient(90deg, #4facfe, #00f2fe)';
+                
+                setTimeout(() => {
+                    window.location.href = 'bienvenida.html?nombre=' + encodeURIComponent(nombre);
+                }, 1500);
+            } else {
+                alert('¡Por favor escribe tu nombre para continuar!');
+            }
+        });
+
+        // Efecto parallax en el movimiento del mouse
+        document.addEventListener('mousemove', (e) => {
+            const floatingIcons = document.querySelectorAll('.floating-icons');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            floatingIcons.forEach((icon, index) => {
+                const speed = (index + 1) * 10;
+                icon.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
